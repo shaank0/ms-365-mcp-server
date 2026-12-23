@@ -60,9 +60,10 @@ describe('Tool Filtering', () => {
     // 5 mocked graph endpoints via registerTool; utilities via tool
     // (parse-teams-url, download-bytes, download-bytes-to-file, get-download-url,
     // get-upload-url, read-mail-text, create-planner-plan, list-planner-plans,
-    // delete-planner-task, create-planner-task, update-planner-task)
+    // delete-planner-task, create-planner-task, update-planner-task,
+    // save-mail-attachments-to-drive)
     expect(registerToolSpy).toHaveBeenCalledTimes(5);
-    expect(toolSpy).toHaveBeenCalledTimes(11);
+    expect(toolSpy).toHaveBeenCalledTimes(12);
     expect(registerToolSpy).toHaveBeenCalledWith(
       'list-mail-messages',
       expect.any(Object),
@@ -127,7 +128,7 @@ describe('Tool Filtering', () => {
 
     // 5 mocked endpoints + utilities (no filter applied on invalid regex)
     expect(registerToolSpy).toHaveBeenCalledTimes(5);
-    expect(toolSpy).toHaveBeenCalledTimes(11);
+    expect(toolSpy).toHaveBeenCalledTimes(12);
   });
 
   it('should combine read-only and filtering correctly', () => {

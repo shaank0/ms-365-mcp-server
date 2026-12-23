@@ -115,6 +115,8 @@ const SCOPED_UTILITY_TOOLS: Record<string, string[]> = {
   // entries' presets and need no line here.
   'delete-planner-task': ['tasks', 'work'],
   'list-planner-plans': ['tasks', 'work'],
+  // Fork addition (src/files/): reads mail and writes to a drive
+  'save-mail-attachments-to-drive': ['mail', 'outlook', 'files', 'onedrive', 'personal', 'work'],
 };
 
 // Fail fast if a scoped utility references a preset that does not exist (e.g. a typo like

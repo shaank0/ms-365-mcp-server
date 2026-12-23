@@ -78,6 +78,8 @@ import {
 } from './lib/user-field-policy.js';
 import logger from './logger.js';
 import { PLANNER_TOOLS, OVERRIDDEN_TOOL_NAMES } from './planner/index.js';
+import { saveMailAttachmentsTool } from './files/save-mail-attachments.js';
+import { decodeUploadBody, SIZE_BYTES_PARAM_DESCRIPTION } from './lib/binary-body.js';
 import { getRequestTokens } from './request-context.js';
 import { TOOL_CATEGORIES } from './tool-categories.js';
 
@@ -2431,6 +2433,7 @@ export const UTILITY_TOOLS: readonly UtilityTool[] = [
     },
   },
   ...PLANNER_TOOLS,
+  saveMailAttachmentsTool,
 ];
 
 function registerUtilityToolWithMcp(
@@ -2754,6 +2757,7 @@ async function executeGraphTool(
 
     for (const [paramName, paramValue] of Object.entries(params)) {
       if (paramName === 'fileName' && config?.blobOutput) continue;
+      if (paramName === 'sizeBytes' && tool.requestFormat === 'binary') continue;
       if (paramName === 'name' && config?.nameFilter) continue;
       // Skip control parameters - not part of the Microsoft Graph API
       if (
@@ -3148,16 +3152,25 @@ async function executeGraphTool(
       options.apiVersion = config.apiVersion;
     }
 
-    if (options.method !== 'GET' && body) {
-      if (tool.requestFormat === 'binary' && typeof body === 'string') {
-        options.body = Buffer.from(body, 'base64');
+    if (tool.requestFormat === 'binary' || (options.method !== 'GET' && body)) {
+      if (tool.requestFormat === 'binary') {
+        // Graph turns a missing body into a 0-byte file and answers 201, and a cut-off one
+        // into a damaged file, so both are refused here
+        const decoded = decodeUploadBody(body, params.sizeBytes);
+        if ('error' in decoded) {
+          return {
+            content: [{ type: 'text', text: JSON.stringify({ error: decoded.error }) }],
+            isError: true,
+          };
+        }
+        options.body = decoded.bytes;
         if (!config?.contentType) {
           headers['Content-Type'] = 'application/octet-stream';
         }
       } else if (config?.contentType === 'text/html') {
         if (typeof body === 'string') {
           options.body = body;
-        } else if (typeof body === 'object' && 'content' in body) {
+        } else if (typeof body === 'object' && 'content' in (body as object)) {
           options.body = (body as { content: string }).content;
         } else {
           options.body = String(body);
@@ -3596,6 +3609,10 @@ function registerGraphToolWithMcp(
       .describe(
         'Name of the file, used as the last segment of the returned resource URI when the server runs with blob output. Optional.'
       );
+  }
+
+  if (tool.requestFormat === 'binary') {
+    paramSchema['sizeBytes'] = z.number().int().optional().describe(SIZE_BYTES_PARAM_DESCRIPTION);
   }
 
   if (isFetchAllPagesApplicable(tool)) {

@@ -6,28 +6,28 @@
 
 | Preset                        | Tools | Org mode | Description                                                                                                                       |
 | ----------------------------- | ----: | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| [`all`](#all)                 |   371 |          | All available tools                                                                                                               |
+| [`all`](#all)                 |   372 |          | All available tools                                                                                                               |
 | [`calendar`](#calendar)       |    47 |          | Calendar and event management                                                                                                     |
 | [`contacts`](#contacts)       |    15 |          | Outlook contacts management                                                                                                       |
 | [`excel`](#excel)             |    25 |          | Excel spreadsheet operations                                                                                                      |
-| [`files`](#files)             |    25 |          | OneDrive file and folder operations                                                                                               |
-| [`mail`](#mail)               |    49 |          | Email operations (read, send, manage folders, attachments)                                                                        |
-| [`onedrive`](#onedrive)       |    23 |          | OneDrive app only: drive and file operations, excluding Excel                                                                     |
+| [`files`](#files)             |    26 |          | OneDrive file and folder operations                                                                                               |
+| [`mail`](#mail)               |    50 |          | Email operations (read, send, manage folders, attachments)                                                                        |
+| [`onedrive`](#onedrive)       |    24 |          | OneDrive app only: drive and file operations, excluding Excel                                                                     |
 | [`onenote`](#onenote)         |    29 |          | OneNote notebook operations                                                                                                       |
-| [`outlook`](#outlook)         |    96 |          | Outlook app only: mail, calendar and contacts                                                                                     |
-| [`personal`](#personal)       |   177 |          | Personal productivity tools (mail, calendar, files, contacts, tasks, notes, search)                                               |
+| [`outlook`](#outlook)         |    97 |          | Outlook app only: mail, calendar and contacts                                                                                     |
+| [`personal`](#personal)       |   178 |          | Personal productivity tools (mail, calendar, files, contacts, tasks, notes, search)                                               |
 | [`search`](#search)           |     7 |          | Microsoft Search capabilities                                                                                                     |
 | [`tasks`](#tasks)             |    37 |          | Task and planning tools (To Do, Planner)                                                                                          |
 | [`teams`](#teams)             |    73 | required | Teams app only: chats, channels, meetings and presence                                                                            |
 | [`teams-write`](#teams-write) |    11 | required | Teams send-only: send/reply in chats and channels, list chats/teams/channels by name, activity notifications - no message reading |
 | [`users`](#users)             |    11 | required | User directory access                                                                                                             |
-| [`work`](#work)               |   192 | required | Organization/work tools (Teams, SharePoint, shared mailboxes, search)                                                             |
+| [`work`](#work)               |   193 | required | Organization/work tools (Teams, SharePoint, shared mailboxes, search)                                                             |
 
 ## `all`
 
 All available tools
 
-Tools (371):
+Tools (372):
 
 - `accept-calendar-event`
 - `add-calendar-event-attachment`
@@ -340,6 +340,7 @@ Tools (371):
 - `reply-to-channel-message`
 - `reply-to-chat-message`
 - `reply-to-group-thread`
+- `save-mail-attachments-to-drive`
 - `search-onedrive-files`
 - `search-query`
 - `search-sharepoint-sites`
@@ -513,7 +514,7 @@ Tools (25):
 
 OneDrive file and folder operations
 
-Tools (25):
+Tools (26):
 
 - `copy-drive-item`
 - `create-drive-item-preview`
@@ -537,6 +538,7 @@ Tools (25):
 - `list-folder-files`
 - `list-sensitivity-labels`
 - `move-rename-onedrive-item`
+- `save-mail-attachments-to-drive`
 - `search-onedrive-files`
 - `share-drive-item`
 - `upload-file-content`
@@ -545,7 +547,7 @@ Tools (25):
 
 Email operations (read, send, manage folders, attachments)
 
-Tools (49):
+Tools (50):
 
 - `add-mail-attachment`
 - `copy-mail-message`
@@ -588,6 +590,7 @@ Tools (49):
 - `read-mail-text`
 - `reply-all-mail-message`
 - `reply-mail-message`
+- `save-mail-attachments-to-drive`
 - `send-draft-message`
 - `send-mail`
 - `update-focused-inbox-override`
@@ -601,7 +604,7 @@ Tools (49):
 
 OneDrive app only: drive and file operations, excluding Excel
 
-Tools (23):
+Tools (24):
 
 - `copy-drive-item`
 - `create-drive-item-preview`
@@ -623,6 +626,7 @@ Tools (23):
 - `list-drives`
 - `list-folder-files`
 - `move-rename-onedrive-item`
+- `save-mail-attachments-to-drive`
 - `search-onedrive-files`
 - `share-drive-item`
 - `upload-file-content`
@@ -667,7 +671,7 @@ Tools (29):
 
 Outlook app only: mail, calendar and contacts
 
-Tools (96):
+Tools (97):
 
 - `accept-calendar-event`
 - `add-calendar-event-attachment`
@@ -749,6 +753,7 @@ Tools (96):
 - `read-mail-text`
 - `reply-all-mail-message`
 - `reply-mail-message`
+- `save-mail-attachments-to-drive`
 - `send-draft-message`
 - `send-mail`
 - `snooze-calendar-event-reminder`
@@ -770,7 +775,7 @@ Tools (96):
 
 Personal productivity tools (mail, calendar, files, contacts, tasks, notes, search)
 
-Tools (177):
+Tools (178):
 
 - `accept-calendar-event`
 - `add-calendar-event-attachment`
@@ -920,6 +925,7 @@ Tools (177):
 - `read-mail-text`
 - `reply-all-mail-message`
 - `reply-mail-message`
+- `save-mail-attachments-to-drive`
 - `search-onedrive-files`
 - `search-query`
 - `send-draft-message`
@@ -1136,7 +1142,7 @@ Organization/work tools (Teams, SharePoint, shared mailboxes, search)
 
 Requires `--org-mode`.
 
-Tools (192):
+Tools (193):
 
 - `add-group-member`
 - `add-group-owner`
@@ -1298,6 +1304,7 @@ Tools (192):
 - `reply-to-channel-message`
 - `reply-to-chat-message`
 - `reply-to-group-thread`
+- `save-mail-attachments-to-drive`
 - `search-query`
 - `search-sharepoint-sites`
 - `send-channel-message`
