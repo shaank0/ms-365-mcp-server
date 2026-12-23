@@ -82,7 +82,7 @@ async function putChunk(url: string, chunk: Buffer, start: number, total: number
         method: 'PUT',
         headers: { 'Content-Range': range, 'Content-Type': 'application/octet-stream' },
         // Not copied: the caller refills the buffer only after this chunk is answered
-        body: chunk as unknown as BodyInit,
+        body: chunk as unknown as string,
         signal: AbortSignal.timeout(CHUNK_TIMEOUT_MS),
       });
       if (response.ok) return response;
