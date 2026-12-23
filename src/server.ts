@@ -3,7 +3,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { hostHeaderValidation } from '@modelcontextprotocol/sdk/server/middleware/hostHeaderValidation.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
-import express, { Handler, Request, Response } from 'express';
+import express, { Handler, NextFunction, Request, Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
 import crypto from 'node:crypto';
@@ -264,6 +264,27 @@ type PkceEntry = {
   serverCodeVerifier: string;
   createdAt: number;
 };
+/**
+ * Largest MCP request body. express.json()'s default of 100 KiB refused uploads over
+ * about 75 KB. The gateway in front allows 1 MiB; the margin is for what it adds.
+ */
+export const MAX_REQUEST_BODY_BYTES = 1024 * 1024 + 64 * 1024;
+
+/** Say what to do instead: the caller is usually an agent holding a file. */
+export function requestTooLarge(
+  err: unknown,
+  _req: Request,
+  res: Response,
+  next: NextFunction
+): void {
+  if ((err as { type?: string } | null)?.type !== 'entity.too.large') return next(err);
+  res.status(413).json({
+    error: 'request_too_large',
+    error_description:
+      'The request is over 1 MB, about 750 KB of file content. For email attachments use save-mail-attachments-to-drive; for other large files use create-upload-session.',
+  });
+}
+
 class MicrosoftGraphServer {
   private authManager: AuthManager;
   private options: CommandOptions;
@@ -574,7 +595,8 @@ class MicrosoftGraphServer {
         })
       );
 
-      app.use(express.json());
+      app.use(express.json({ limit: MAX_REQUEST_BODY_BYTES }));
+      app.use(requestTooLarge);
       app.use(express.urlencoded({ extended: true }));
 
       // Add CORS headers for all routes

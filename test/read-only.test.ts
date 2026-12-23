@@ -110,9 +110,10 @@ describe('Read-Only Mode', () => {
     // 4 mocked endpoints (get-schedule skipped: workScopes only, no orgMode) + utilities
     // (parse-teams-url, download-bytes, download-bytes-to-file, get-download-url,
     // get-upload-url, read-mail-text, create-planner-plan, list-planner-plans,
-    // delete-planner-task, create-planner-task, update-planner-task)
+    // delete-planner-task, create-planner-task, update-planner-task,
+    // save-mail-attachments-to-drive)
     expect(mockServer.registerTool).toHaveBeenCalledTimes(4);
-    expect(mockServer.tool).toHaveBeenCalledTimes(11);
+    expect(mockServer.tool).toHaveBeenCalledTimes(12);
 
     const toolCalls = mockServer.registerTool.mock.calls.map((call: unknown[]) => call[0]);
     expect(toolCalls).toContain('list-mail-messages');

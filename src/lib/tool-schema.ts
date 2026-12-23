@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { queryParameterSchema } from './query-parameter-schema.js';
 import { tidyToolJsonSchema, zodToToolJsonSchema } from '../normalize-tool-schema.js';
 import type { api } from '../generated/client.js';
+import { SIZE_BYTES_PARAM_DESCRIPTION } from './binary-body.js';
 import { isDestructiveOperation, type DestructiveCheckConfig } from './destructive-ops.js';
 import {
   isFetchAllPagesApplicable,
@@ -174,6 +175,17 @@ export function describeToolSchema(
       required: false,
       description: getFetchAllPagesParamDescription(getMaxPages(), config),
       schema: { type: 'boolean' },
+    });
+  }
+
+  // Mirrors registerGraphTools: base64 uploads can state the size to check against.
+  if (tool.requestFormat === 'binary') {
+    params.push({
+      name: 'sizeBytes',
+      in: 'Query',
+      required: false,
+      description: SIZE_BYTES_PARAM_DESCRIPTION,
+      schema: { type: 'integer' },
     });
   }
 
